@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RentKG — Бизнес-план</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;700;900&family=Geologica:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --bg2: #111118;
+  --bg3: #16161f;
+  --surface: #1c1c28;
+  --border: rgba(255,255,255,0.07);
+  --accent: #6ee7b7;
+  --accent2: #818cf8;
+  --accent3: #fbbf24;
+  --text: #f0f0f5;
+  --muted: #7070a0;
+  --dim: #3a3a5c;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Geologica', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 3rem;
+  background: rgba(10,10,15,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.25rem;
+  list-style: none;
+}
+
+.nav-links a {
+  display: block;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.75rem;
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 300;
+  color: var(--muted);
+  text-decoration: none;
+  border-radius: 6px;
+  letter-spacing: 0.04em;
+  transition: color 0.2s, background 0.2s;
+}
+.nav-links a:hover { color: var(--text); background: var(--surface); }
+.nav-links a.active { color: var(--accent); }
+
+/* ── SLIDE BASE ── */
+.slide {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 4rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.slide-inner {
+  width: 100%;
+  max-width: 1100px;
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.slide-inner.visible { opacity: 1; transform: none; }
+
+/* ── DECORATIVE GRID LINES ── */
+.gridlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image:
+    linear-gradient(var(--accent) 1px, transparent 1px),
+    linear-gradient(90deg, var(--accent) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+.noise {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* ── TYPOGRAPHY ── */
+.eyebrow {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.eyebrow::before {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: var(--accent);
+}
+
+h1.hero-title {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+}
+
+h1.hero-title span { color: var(--accent); }
+
+h2.slide-title {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(1.6rem, 4vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 2.5rem;
+  color: var(--text);
+}
+
+h2.slide-title em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.lead {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 560px;
+}
+
+/* ── HERO SLIDE ── */
+#hero {
+  background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(110,231,183,0.06) 0%, transparent 70%),
+              radial-gradient(ellipse 50% 50% at 20% 80%, rgba(129,140,248,0.05) 0%, transparent 60%),
+              var(--bg);
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(110,231,183,0.08);
+  border: 1px solid rgba(110,231,183,0.2);
+  border-radius: 100px;
+  padding: 0.4rem 1rem;
+  font-size: 0.75rem;
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 300;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 2rem;
+}
+.hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+
+@keyframes pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+.hero-sub {
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 500px;
+  margin-bottom: 3rem;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+.stat-item { }
+.stat-val {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.03em;
+  display: block;
+}
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 0.25rem;
+  display: block;
+}
+
+.hero-visual {
+  position: absolute;
+  right: 4%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36%;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.hex-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(110,231,183,0.15);
+  animation: spin 20s linear infinite;
+}
+.hex-ring:nth-child(2) { inset: 12%; border-color: rgba(129,140,248,0.12); animation-duration: 14s; animation-direction: reverse; }
+.hex-ring:nth-child(3) { inset: 24%; border-color: rgba(251,191,36,0.1); animation-duration: 9s; }
+
+.hex-center {
+  position: absolute;
+  inset: 36%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(110,231,183,0.12), transparent 70%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hex-icon {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--accent);
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── MARKET SLIDE ── */
+#market { background: var(--bg2); }
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 2.5rem;
+}
+
+.metric-cell {
+  background: var(--bg2);
+  padding: 2rem 1.5rem;
+  transition: background 0.2s;
+}
+.metric-cell:hover { background: var(--surface); }
+.metric-cell .val {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--text);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+.metric-cell .val.green { color: var(--accent); }
+.metric-cell .val.purple { color: var(--accent2); }
+.metric-cell .val.amber { color: var(--accent3); }
+.metric-cell .lbl {
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.market-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background: rgba(110,231,183,0.05);
+  border: 1px solid rgba(110,231,183,0.15);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+}
+.market-note-icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.market-note p {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.market-note strong { color: var(--accent); font-weight: 500; }
+
+/* ── USERS SLIDE ── */
+#users { background: var(--bg); }
+
+.users-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.user-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.75rem;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s, transform 0.2s;
+  cursor: default;
+}
+.user-card:hover { border-color: rgba(255,255,255,0.15); transform: translateY(-2px); }
+
+.user-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+}
+.user-card.c1::before { background: var(--accent); }
+.user-card.c2::before { background: var(--accent2); }
+.user-card.c3::before { background: var(--accent3); }
+.user-card.c4::before { background: #f472b6; }
+
+.user-num {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 3rem;
+  font-weight: 900;
+  opacity: 0.06;
+  position: absolute;
+  top: 0.5rem; right: 1rem;
+  line-height: 1;
+  color: var(--text);
+}
+
+.user-emoji { font-size: 1.5rem; margin-bottom: 0.75rem; }
+.user-name {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: var(--text);
+}
+.user-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+.user-card.c1 .user-name { color: var(--accent); }
+.user-card.c2 .user-name { color: var(--accent2); }
+.user-card.c3 .user-name { color: var(--accent3); }
+.user-card.c4 .user-name { color: #f472b6; }
+
+/* ── CATEGORIES SLIDE ── */
+#categories { background: var(--bg2); }
+
+.cats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.cat-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.cat-item:hover { background: var(--bg3); border-color: rgba(255,255,255,0.12); transform: translateX(4px); }
+
+.cat-emoji { font-size: 1.5rem; flex-shrink: 0; }
+.cat-name {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--text);
+  margin-bottom: 0.25rem;
+}
+.cat-desc { font-size: 0.75rem; color: var(--muted); }
+
+.phase-badge {
+  display: inline-block;
+  font-size: 0.6rem;
+  font-family: 'Unbounded', sans-serif;
+  padding: 2px 8px;
+  border-radius: 100px;
+  letter-spacing: 0.06em;
+  margin-bottom: 1.25rem;
+}
+.phase-badge.p1 { background: rgba(110,231,183,0.12); color: var(--accent); }
+.phase-badge.p2 { background: rgba(251,191,36,0.12); color: var(--accent3); }
+
+/* ── MONETIZATION SLIDE ── */
+#monetization { background: var(--bg); }
+
+.plans-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 2rem;
+}
+
+.plan-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  position: relative;
+  transition: transform 0.2s;
+}
+.plan-card:hover { transform: translateY(-4px); }
+.plan-card.featured {
+  background: linear-gradient(135deg, rgba(110,231,183,0.06), rgba(129,140,248,0.04));
+  border-color: rgba(110,231,183,0.3);
+}
+
+.plan-label {
+  font-size: 0.6rem;
+  font-family: 'Unbounded', sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+.plan-name-big {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 1.25rem;
+}
+
+.plan-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin-bottom: 0.35rem;
+}
+.plan-price-num {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: var(--text);
+}
+.plan-price-num.green { color: var(--accent); }
+.plan-price-per { font-size: 0.75rem; color: var(--muted); }
+
+.plan-commission {
+  font-size: 0.75rem;
+  color: var(--accent3);
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+
+.plan-features { list-style: none; }
+.plan-features li {
+  font-size: 0.8rem;
+  color: var(--muted);
+  padding: 0.4rem 0;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.plan-features li::before {
+  content: '';
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--dim);
+  flex-shrink: 0;
+}
+.plan-card.featured .plan-features li::before { background: var(--accent); }
+
+.extras-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.extra-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+}
+.extra-icon { font-size: 1.1rem; margin-bottom: 0.5rem; }
+.extra-name { font-size: 0.75rem; color: var(--text); font-weight: 500; margin-bottom: 0.25rem; }
+.extra-desc { font-size: 0.7rem; color: var(--muted); line-height: 1.5; }
+
+/* ── TRUST SLIDE ── */
+#trust { background: var(--bg2); }
+
+.trust-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.trust-item {
+  display: flex;
+  gap: 1.25rem;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem;
+  align-items: flex-start;
+  transition: border-color 0.25s;
+}
+.trust-item:hover { border-color: rgba(110,231,183,0.2); }
+
+.trust-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.ti1 { background: rgba(110,231,183,0.1); }
+.ti2 { background: rgba(129,140,248,0.1); }
+.ti3 { background: rgba(251,191,36,0.1); }
+.ti4 { background: rgba(244,114,182,0.1); }
+
+.trust-title {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+.trust-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+/* ── RISKS SLIDE ── */
+#risks { background: var(--bg); }
+
+.risks-list { display: flex; flex-direction: column; gap: 12px; }
+
+.risk-row {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  transition: background 0.2s;
+}
+.risk-row:hover { background: var(--surface); }
+
+.risk-level {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.risk-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.risk-row.high .risk-dot { background: #ef4444; }
+.risk-row.high .risk-level { color: #ef4444; }
+.risk-row.med .risk-dot { background: var(--accent3); }
+.risk-row.med .risk-level { color: var(--accent3); }
+.risk-row.low .risk-dot { background: var(--accent); }
+.risk-row.low .risk-level { color: var(--accent); }
+
+.risk-content .risk-title {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 0.25rem;
+}
+.risk-content .risk-solution { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+.risk-content .risk-solution strong { color: var(--accent); font-weight: 500; }
+
+/* ── ROADMAP SLIDE ── */
+#roadmap { background: var(--bg2); }
+
+.roadmap-timeline {
+  position: relative;
+  padding-left: 2.5rem;
+}
+.roadmap-timeline::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--accent), var(--accent2), var(--dim));
+}
+
+.rm-phase {
+  position: relative;
+  margin-bottom: 2rem;
+}
+.rm-phase:last-child { margin-bottom: 0; }
+
+.rm-dot {
+  position: absolute;
+  left: -2.5rem;
+  top: 4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: var(--bg2);
+  transform: translateX(-50%);
+  margin-left: 8px;
+}
+.rm-dot.active { background: var(--accent); box-shadow: 0 0 12px rgba(110,231,183,0.5); }
+.rm-dot.purple { border-color: var(--accent2); }
+.rm-dot.amber { border-color: var(--accent3); }
+.rm-dot.dim { border-color: var(--dim); }
+
+.rm-period {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+}
+.rm-phase.p2 .rm-period { color: var(--accent2); }
+.rm-phase.p3 .rm-period { color: var(--accent3); }
+.rm-phase.p4 .rm-period { color: var(--muted); }
+
+.rm-name {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.6rem;
+}
+
+.rm-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.rm-tag {
+  font-size: 0.72rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.3rem 0.7rem;
+  color: var(--muted);
+}
+
+/* ── FINANCE SLIDE ── */
+#finance { background: var(--bg); }
+
+.finance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 2.5rem;
+}
+
+.finance-cell {
+  background: var(--bg);
+  padding: 2.5rem 2rem;
+  text-align: center;
+  transition: background 0.2s;
+}
+.finance-cell:hover { background: var(--surface); }
+
+.finance-year {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+}
+
+.finance-amount {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  margin-bottom: 0.5rem;
+}
+.finance-cell:nth-child(1) .finance-amount { color: var(--muted); }
+.finance-cell:nth-child(2) .finance-amount { color: var(--accent3); }
+.finance-cell:nth-child(3) .finance-amount { color: var(--accent); }
+
+.finance-note { font-size: 0.75rem; color: var(--muted); line-height: 1.5; }
+
+.growth-bar-wrap { margin-top: 1.5rem; }
+.growth-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+.growth-track {
+  height: 6px;
+  background: var(--surface);
+  border-radius: 100px;
+  overflow: hidden;
+}
+.growth-fill {
+  height: 100%;
+  border-radius: 100px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  animation: growBar 1.5s ease forwards;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+@keyframes growBar { to { transform: scaleX(1); } }
+
+/* ── FINAL SLIDE ── */
+#final {
+  background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(110,231,183,0.07) 0%, transparent 70%), var(--bg);
+  text-align: center;
+}
+
+#final .slide-inner { display: flex; flex-direction: column; align-items: center; }
+
+.final-title {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: 1.5rem;
+  color: var(--text);
+}
+.final-title span { color: var(--accent); }
+
+.final-sub {
+  font-size: 1rem;
+  color: var(--muted);
+  max-width: 480px;
+  line-height: 1.7;
+  margin-bottom: 3rem;
+}
+
+.final-ctas {
+  display: flex;
+  gap: 1rem;
+}
+
+.btn-primary {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.9rem 2rem;
+  background: var(--accent);
+  color: #0a0a0f;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s, opacity 0.15s;
+}
+.btn-primary:hover { transform: translateY(-2px); opacity: 0.9; }
+
+.btn-outline {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  padding: 0.9rem 2rem;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.15s, border-color 0.15s;
+}
+.btn-outline:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+
+/* ── PROGRESS BAR ── */
+.progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  z-index: 200;
+  transition: width 0.3s ease;
+  width: 0%;
+}
+
+/* ── SLIDE COUNTER ── */
+.slide-counter {
+  position: fixed;
+  bottom: 2rem;
+  right: 3rem;
+  font-family: 'Unbounded', sans-serif;
+  font-size: 0.65rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  z-index: 100;
+}
+.slide-counter .current { color: var(--accent); }
+
+/* ── TWO-COL LAYOUT ── */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<nav>
+  <div class="nav-logo">RENT<span style="color:var(--text)">KG</span></div>
+  <ul class="nav-links">
+    <li><a href="#hero">Главная</a></li>
+    <li><a href="#market">Рынок</a></li>
+    <li><a href="#users">Аудитория</a></li>
+    <li><a href="#categories">Категории</a></li>
+    <li><a href="#monetization">Монетизация</a></li>
+    <li><a href="#trust">Доверие</a></li>
+    <li><a href="#risks">Риски</a></li>
+    <li><a href="#roadmap">Роадмап</a></li>
+    <li><a href="#finance">Финансы</a></li>
+  </ul>
+</nav>
+
+<div class="slide-counter">
+  <span class="current" id="currSlide">01</span> / <span id="totalSlides">09</span>
+</div>
+
+<!-- ══ HERO ══ -->
+<section class="slide" id="hero">
+  <div class="gridlines"></div>
+  <div class="noise"></div>
+  <div class="slide-inner">
+    <div class="hero-badge"><span class="dot"></span> Кыргызстан · P2P Rental Platform</div>
+    <h1 class="hero-title">RENT<br><span>KG</span></h1>
+    <p class="hero-sub">Первая P2P-платформа аренды вещей в Кыргызстане. Соединяем тех, у кого есть вещи — с теми, кому они нужны прямо сейчас.</p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-val">0</span>
+        <span class="stat-label">Конкурентов в КР</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-val">1.5M</span>
+        <span class="stat-label">Целевая аудитория</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-val">P2P</span>
+        <span class="stat-label">Бизнес-модель</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hex-ring"></div>
+    <div class="hex-ring"></div>
+    <div class="hex-ring"></div>
+    <div class="hex-center"><div class="hex-icon">KG</div></div>
+  </div>
+</section>
+
+<!-- ══ MARKET ══ -->
+<section class="slide" id="market">
+  <div class="noise"></div>
+  <div class="slide-inner">
+    <div class="eyebrow">01 — Рынок</div>
+    <h2 class="slide-title">Кыргызстан готов.<br><em>Конкурентов нет.</em></h2>
+    <div class="metrics-grid">
+      <div class="metric-cell">
+        <span class="val">7.1M</span>
+        <span class="lbl">Население страны. Интернет-пользователей ~50%</span>
+      </div>
+      <div class="metric-cell">
+        <span class="val green">~65%</span>
+        <span class="lbl">Охват смартфонами — рост мобильного интернета</span>
+      </div>
+      <div class="metric-cell">
+        <span class="val purple">1–1.5M</span>
+        <span class="lbl">Активная целевая аудитория 18–45 лет</span>
+      </div>
+      <div class="metric-cell">
+        <span class="val amber">0</span>
+        <span class="lbl">Прямых P2P-конкурентов в Кыргызстане</span>
+      </div>
+    </div>
+    <div class="market-note">
+      <div class="market-note-icon">💡</div>
+      <p>Культура «одолжить соседу» в КР уже существует. Задача RentKG — <strong>перевести её в цифровой формат</strong> с безопасной оплатой, рейтингами и депозитами. Аналоги в мире (Fatllama, ShareTribe) доказали работоспособность модели.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ USERS ══ -->
+<section class="slide" id="users">
+  <div class="noise"></div>
+  <div class="slide-inner">
+    <div class="eyebrow">02 — Аудитория</div>
+    <h2 class="slide-title">Четыре типа<br><em>пользователей</em></h2>
+    <div class="users-grid">
+      <div class="user-card c1">
+        <div class="user-num">01</div>
+        <div class="user-emoji">🔧</div>
+        <div class="user-name">Частный арендодатель</div>
+        <div class="user-desc">Есть дрель, велосипед или палатка — редко пользуется. Хочет немного заработать. Размещает 1–3 позиции бесплатно.</div>
+      </div>
+      <div class="user-card c2">
+        <div class="user-num">02</div>
+        <div class="user-emoji">🏢</div>
+        <div class="user-name">Микробизнес-арендодатель</div>
+        <div class="user-desc">Сдаёт 10–100+ вещей как основной или дополнительный доход: генераторы, юрты, декор. Платит за подписку.</div>
+      </div>
+      <div class="user-card c3">
+        <div class="user-num">03</div>
+        <div class="user-emoji">🛒</div>
+        <div class="user-name">Арендатор</div>
+        <div class="user-desc">Нужна вещь на 1–7 дней. Не хочет покупать. Ищет по локации и цене, бронирует онлайн за пару кликов.</div>
+      </div>
+      <div class="user-card c4">
+        <div class="user-num">04</div>
+        <div class="user-emoji">🏔</div>
+        <div class="user-name">Туристы и экспаты</div>
+        <div class="user-desc">Туристическое снаряжение, авто, аксессуары. Огромный потенциал через Иссык-Куль и горные маршруты КР.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CATEGORIES ══ -->
+<section class="slide" id="categories">
+  <div class="noise"></div>
+  <div class="slide-inner">
+    <div class="eyebrow">03 — Продукт</div>
+    <h2 class="slide-title">Категории аренды</h2>
+    <div class="two-col">
+      <div>
+        <div class="phase-badge p1">Фаза 1 — Запуск</div>
+        <div class="cats-grid" style="grid-template-columns:1fr 1fr;margin-bottom:1.5rem">
+          <div class="cat-item"><div class="cat-emoji">🔧</div><div><div class="cat-name">Инструменты</div><div class="cat-desc">Дрели, перфораторы, сварка</div></div></div>
+          <div class="cat-item"><div class="cat-emoji">🎉</div><div><div class="cat-name">Праздники</div><div class="cat-desc">Шатры, юрты, декор, звук</div></div></div>
+          <div class="cat-item"><div class="cat-emoji">🏕</div><div><div class="cat-name">Туризм</div><div class="cat-desc">Палатки, лыжи, каяки</div></div></div>
+          <div class="cat-item"><div class="cat-emoji">📷</div><div><div class="cat-name">Техника</div><div class="cat-desc">Камеры, проекторы, ноутбуки</div></div></div>
+        </div>
+        <div class="phase-badge p2">Фаза 2 — Рост</div>
+        <div class="cats-grid" style="grid-template-columns:1fr 1fr">
+          <div class="cat-item"><div class="cat-emoji">🚗</div><div><div class="cat-name">Транспорт</div><div class="cat-desc">Авто, мото, прицепы</div></div></div>
+          <div class="cat-item"><div class="cat-emoji">⚡</div><div><div class="cat-name">Энергетика</div><div class="cat-desc">Генераторы, солнечные панели</div></div></div>
+        </div>
+      </div>
+      <div>
+        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:16px;padding:1.75rem">
+          <div style="font-family:'Unbounded',sans-serif;font-size:0.75rem;font-weight:700;color:var(--accent);margin-bottom:1rem;">Ключевые фичи платформы</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:0.9rem">
+            <li style="font-size:0.82rem;color:var(--muted);display:flex;gap:0.75rem;align-items:flex-start"><span style="color:var(--accent);flex-shrink:0">→</span>Поиск по геолокации и категории</li>
+            <li style="font-size:0.82rem;color:var(--muted);display:flex;gap:0.75rem;align-items:flex-start"><span style="color:var(--accent);flex-shrink:0">→</span>Онлайн-бронирование и оплата</li>
+            <li style="font-size:0.82rem;color:var(--muted);display:flex;gap:0.75rem;align-items:flex-start"><span style="color:var(--accent);flex-shrink:0">→</span>Чат арендатор ↔ арендодатель</li>
+            <li style="font-size:0.82rem;color:var(--muted);display:flex;gap:0.75rem;align-items:flex-start"><span style="color:var(--accent);flex-shrink:0">→</span>Автогенерация договора аренды</li>
+            <li style="font-size:0.82rem;color:var(--muted);display:flex;gap:0.75rem;align-items:flex-start"><span style="color:var(--accent);flex-shrink:0">→</span>Двусторонние рейтинги и отзывы</li>
+            <li style="font-size:0.82rem;color:var(--muted);display:flex;gap:0.75rem;align-items:flex-start"><span style="color:var(--accent);flex-shrink:0">→</span>Интеграция O!Деньги, Mbank, ЭЛСОМ</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MONETIZATION ══ -->
+<section class="slide" id="monetization">
+  <div class="noise"></div>
+  <div class="slide-inner">
+    <div class="eyebrow">04 — Монетизация</div>
+    <h2 class="slide-title">Три тарифа<br><em>+ доп. доходы</em></h2>
+    <div class="plans-row">
+      <div class="plan-card">
+        <div class="plan-label">Тариф 01</div>
+        <div class="plan-name-big">Базовый</div>
+        <div class="plan-price-row"><span class="plan-price-num green">Free</span></div>
+        <div class="plan-commission">Комиссия 12%</div>
+        <ul class="plan-features">
+          <li>До 3 объявлений</li>
+          <li>Стандартный рейтинг в поиске</li>
+          <li>Без продвижения</li>
+        </ul>
+      </div>
+      <div class="plan-card featured">
+        <div class="plan-label">Тариф 02 · Популярный</div>
+        <div class="plan-name-big">Стандарт</div>
+        <div class="plan-price-row"><span class="plan-price-num">990</span><span class="plan-price-per">сом / мес</span></div>
+        <div class="plan-commission">Комиссия 8%</div>
+        <ul class="plan-features">
+          <li>До 20 объявлений</li>
+          <li>2 буста в месяц</li>
+          <li>Значок «Проверен»</li>
+        </ul>
+      </div>
+      <div class="plan-card">
+        <div class="plan-label">Тариф 03</div>
+        <div class="plan-name-big">Бизнес</div>
+        <div class="plan-price-row"><span class="plan-price-num">2 900</span><span class="plan-price-per">сом / мес</span></div>
+        <div class="plan-commission">Комиссия 5%</div>
+        <ul class="plan-features">
+          <li>Неограниченно объявлений</li>
+          <li>Топ-выдача + аналитика</li>
+          <li>API-доступ</li>
+        </ul>
+      </div>
+    </div>
+    <div class="extras-row">
+      <div class="extra-item"><div class="extra-icon">📈</div><div class="extra-name">Бусты</div><div class="extra-desc">Продвижение в топ: 200–500 сом разово или пакетами</div></div>
+      <div class="extra-item"><div class="extra-icon">🛡</div><div class="extra-name">Страховка</div><div class="extra-desc">Опциональная защита от повреждений — % от суммы аренды</div></div>
+      <div class="extra-item"><div class="extra-icon">✅</div><div class="extra-name">Верификация</div><div class="extra-desc">Платная ускоренная проверка паспорта / юрлица</div></div>
+      <div class="extra-item"><div class="extra-icon">💳</div><div class="extra-name">Депозит</div><div class="extra-desc">Заморозка депозита через платформу — комиссия за сервис</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TRUST ══ -->
+<section class="slide" id="trust">
+  <div class="noise"></div>
+  <div class="slide-inner">
+    <div class="eyebrow">05 — Безопасность</div>
+    <h2 class="slide-title">Доверие —<br><em>главный продукт</em></h2>
+    <div class="trust-grid">
+      <div class="trust-item">
+        <div class="trust-icon ti1">🪪</div>
+        <div>
+          <div class="trust-title">Верификация по паспорту (ИНН)</div>
+          <div class="trust-desc">Обязательно для арендодателей. Арендаторы — по желанию, получают значок доверия и приоритет в поиске.</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon ti2">🔒</div>
+        <div>
+          <div class="trust-title">Депозит через платформу</div>
+          <div class="trust-desc">Сумма депозита замораживается на карте арендатора до возврата вещи. Освобождается автоматически после подтверждения.</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon ti3">⭐</div>
+        <div>
+          <div class="trust-title">Двусторонние рейтинги</div>
+          <div class="trust-desc">И арендодатель, и арендатор оценивают друг друга. Накопленная репутация — главный барьер для входа конкурентов.</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon ti4">📄</div>
+        <div>
+          <div class="trust-title">Автоматический мини-договор</div>
+          <div class="trust-desc">Договор аренды генерируется автоматически по каждой сделке. Подписывается чекбоксом — юридически значимо в КР.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ RISKS ══ -->
+<section class="slide" id="risks">
+  <div class="noise"></div>
+  <div class="slide-inner">
+    <div class="eyebrow">06 — Риски</div>
+    <h2 class="slide-title">Риски и<br><em>решения</em></h2>
+    <div class="risks-list">
+      <div class="risk-row high">
+        <div class="risk-level"><div class="risk-dot"></div>Высокий</div>
+        <div class="risk-content">
+          <div class="risk-title">Недоверие — люди боятся давать вещи незнакомцам</div>
+          <div class="risk-solution">Решение: <strong>строгая верификация паспорта, депозиты, страховка</strong>. Начинаем с сообществ где уже есть доверие.</div>
+        </div>
+      </div>
+      <div class="risk-row high">
+        <div class="risk-level"><div class="risk-dot"></div>Высокий</div>
+        <div class="risk-content">
+          <div class="risk-title">Оплата наличными мимо платформы</div>
+          <div class="risk-solution">Решение: <strong>ценность внутри</strong> — договор, депозит, страховка, отзывы доступны только при оплате через платформу.</div>
+        </div>
+      </div>
+      <div class="risk-row med">
+        <div class="risk-level"><div class="risk-dot"></div>Средний</div>
+        <div class="risk-content">
+          <div class="risk-title">Слабый интернет-эквайринг в КР</div>
+          <div class="risk-solution">Решение: интеграция <strong>O!Деньги, Mbank, ЭЛСОМ</strong> — охват 80%+ платёжеспособной аудитории без банковских карт.</div>
+        </div>
+      </div>
+      <div class="risk-row med">
+        <div class="risk-level"><div class="risk-dot"></div>Средний</div>
+        <div class="risk-content">
+          <div class="risk-title">Проблема курицы и яйца</div>
+          <div class="risk-solution">Решение: <strong>сначала набор арендодателей</strong> с бесплатным размещением, потом активный маркетинг на арендаторов.</div>
+        </div>
+      </div>
+      <div class="risk-row low">
+        <div class="risk-level"><div class="risk-dot"></div>Низкий</div>
+        <div class="risk-content">
+          <div class="risk-title">Копирование конкурентами</div>
+          <div class="risk-solution">Решение: <strong>сеть репутации и отзывов</strong> — главный барьер для входа. Первый выигрывает всё на локальном рынке.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ROADMAP ══ -->
+<section class="slide" id="roadmap">
+  <div class="noise"></div>
+  <div class="slide-inner">
+    <div class="eyebrow">07 — Роадмап</div>
+    <h2 class="slide-title">Дорожная карта<br><em>на 2 года</em></h2>
+    <div class="two-col">
+      <div class="roadmap-timeline">
+        <div class="rm-phase">
+          <div class="rm-dot active"></div>
+          <div class="rm-period">Месяц 1–2 · Старт</div>
+          <div class="rm-name">MVP и Бишкек</div>
+          <div class="rm-items">
+            <span class="rm-tag">Веб + мобильная версия</span>
+            <span class="rm-tag">3 категории</span>
+            <span class="rm-tag">Верификация</span>
+            <span class="rm-tag">O!Деньги / Mbank</span>
+          </div>
+        </div>
+        <div class="rm-phase p2">
+          <div class="rm-dot purple"></div>
+          <div class="rm-period">Месяц 3–5 · Рост</div>
+          <div class="rm-name">Монетизация</div>
+          <div class="rm-items">
+            <span class="rm-tag">Платные подписки</span>
+            <span class="rm-tag">Депозиты</span>
+            <span class="rm-tag">SEO</span>
+            <span class="rm-tag">Instagram / TikTok</span>
+          </div>
+        </div>
+        <div class="rm-phase p3">
+          <div class="rm-dot amber"></div>
+          <div class="rm-period">Месяц 6–9 · Масштаб</div>
+          <div class="rm-name">Регионы + туризм</div>
+          <div class="rm-items">
+            <span class="rm-tag">Иссык-Куль</span>
+            <span class="rm-tag">Ош</span>
+            <span class="rm-tag">EN-интерфейс</span>
+            <span class="rm-tag">Туристы</span>
+          </div>
+        </div>
+        <div class="rm-phase p4">
+          <div class="rm-dot dim"></div>
+          <div class="rm-period">Год 2 · Экспансия</div>
+          <div class="rm-name">Казахстан / Узбекистан</div>
+          <div class="rm-items">
+            <span class="rm-tag">Мобильное приложение</span>
+            <span class="rm-tag">B2B-аренда</span>
+            <span class="rm-tag">Страховой продукт</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:16px;padding:2rem;">
+          <div style="font-family:'Unbounded',sans-serif;font-size:0.7rem;font-weight:700;color:var(--accent);margin-bottom:1.5rem;letter-spacing:0.1em">МАРКЕТИНГ-КАНАЛЫ</div>
+          <div style="display:flex;flex-direction:column;gap:1.25rem">
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem"><span>Instagram / TikTok</span><span style="color:var(--accent)">Приоритет</span></div>
+              <div class="growth-track"><div class="growth-fill" style="width:90%"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem"><span>SEO / Google</span><span>Средний</span></div>
+              <div class="growth-track"><div class="growth-fill" style="width:65%;animation-delay:.15s"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem"><span>Telegram-каналы КР</span><span>Средний</span></div>
+              <div class="growth-track"><div class="growth-fill" style="width:60%;animation-delay:.3s"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem"><span>Сарафанное радио</span><span>Долгосрочный</span></div>
+              <div class="growth-track"><div class="growth-fill" style="width:50%;animation-delay:.45s"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem"><span>Туристические агентства</span><span>Партнёрство</span></div>
+              <div class="growth-track"><div class="growth-fill" style="width:40%;animation-delay:.6s"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FINANCE ══ -->
+<section class="slide" id="finance">
+  <div class="noise"></div>
+  <div class="slide-inner">
+    <div class="eyebrow">08 — Финансы</div>
+    <h2 class="slide-title">Прогноз выручки<br><em>(консервативный)</em></h2>
+    <div class="finance-grid">
+      <div class="finance-cell">
+        <div class="finance-year">Год 1</div>
+        <div class="finance-amount">~500K</div>
+        <div class="finance-note">сом<br>1 000 пользователей<br>100 платных подписок</div>
+      </div>
+      <div class="finance-cell">
+        <div class="finance-year">Год 2</div>
+        <div class="finance-amount">3–5M</div>
+        <div class="finance-note">сом<br>Рост подписок<br>+ транзакционный доход</div>
+      </div>
+      <div class="finance-cell">
+        <div class="finance-year">Год 3</div>
+        <div class="finance-amount">10–20M</div>
+        <div class="finance-note">сом<br>Масштаб + регионы КР<br>+ начало экспансии</div>
+      </div>
+    </div>
+    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:1.5rem 2rem">
+      <div style="font-family:'Unbounded',sans-serif;font-size:0.7rem;color:var(--muted);margin-bottom:1rem;letter-spacing:0.08em">ИСТОЧНИКИ ВЫРУЧКИ</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;text-align:center">
+        <div>
+          <div style="font-family:'Unbounded',sans-serif;font-size:1.1rem;font-weight:700;color:var(--accent)">5–12%</div>
+          <div style="font-size:0.72rem;color:var(--muted);margin-top:0.25rem">Комиссия с каждой аренды</div>
+        </div>
+        <div>
+          <div style="font-family:'Unbounded',sans-serif;font-size:1.1rem;font-weight:700;color:var(--accent2)">990–2900</div>
+          <div style="font-size:0.72rem;color:var(--muted);margin-top:0.25rem">Подписки в месяц (сом)</div>
+        </div>
+        <div>
+          <div style="font-family:'Unbounded',sans-serif;font-size:1.1rem;font-weight:700;color:var(--accent3)">200–500</div>
+          <div style="font-size:0.72rem;color:var(--muted);margin-top:0.25rem">Буст объявления (сом)</div>
+        </div>
+        <div>
+          <div style="font-family:'Unbounded',sans-serif;font-size:1.1rem;font-weight:700;color:#f472b6">+%</div>
+          <div style="font-size:0.72rem;color:var(--muted);margin-top:0.25rem">Страховка и верификация</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FINAL ══ -->
+<section class="slide" id="final">
+  <div class="gridlines"></div>
+  <div class="noise"></div>
+  <div class="slide-inner">
+    <div class="eyebrow" style="justify-content:center">Итог</div>
+    <div class="final-title">Первый.<br>В <span>Кыргызстане.</span></div>
+    <p class="final-sub">P2P-аренда — растущий глобальный тренд. В КР ниша пустая. Культура взаимопомощи есть. Аудитория есть. Нужна платформа с доверием и удобным UX.</p>
+    <div class="final-ctas">
+      <a href="#hero" class="btn-primary">К началу ↑</a>
+      <a href="#market" class="btn-outline">Смотреть снова</a>
+    </div>
+  </div>
+</section>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const navLinks = document.querySelectorAll('.nav-links a');
+const progressBar = document.getElementById('progressBar');
+const currSlideEl = document.getElementById('currSlide');
+const totalEl = document.getElementById('totalSlides');
+
+totalEl.textContent = String(slides.length).padStart(2,'0');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const inner = entry.target.querySelector('.slide-inner');
+      if (inner) inner.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15 });
+
+slides.forEach(s => observer.observe(s));
+
+function updateNav() {
+  const scrollY = window.scrollY;
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  const prog = Math.min((scrollY / docH) * 100, 100);
+  progressBar.style.width = prog + '%';
+
+  let current = 0;
+  slides.forEach((s, i) => {
+    const top = s.getBoundingClientRect().top;
+    if (top <= window.innerHeight * 0.5) current = i;
+  });
+
+  currSlideEl.textContent = String(current + 1).padStart(2,'0');
+
+  navLinks.forEach(a => a.classList.remove('active'));
+  const id = slides[current]?.id;
+  const activeLink = document.querySelector(`.nav-links a[href="#${id}"]`);
+  if (activeLink) activeLink.classList.add('active');
+}
+
+window.addEventListener('scroll', updateNav, { passive: true });
+updateNav();
+</script>
+</body>
+</html>
